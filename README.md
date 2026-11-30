@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://the-turning-wheel.vercel.app"><img src="docs/readme/banner.jpg" alt="The Turning Wheel: Crafting Change, One Piece at a Time. Premium imported crockery and kitchenware, below Amazon prices." width="100%" /></a>
+<a href="https://the-turning-wheel.vercel.app"><img src="docs/readme/banner.jpg" alt="The Turning Wheel in chamfered 3D gold lettering on deep navy" width="100%" /></a>
 
 # The Turning Wheel
 
@@ -40,26 +40,27 @@ A one-page catalog where customers browse, fill a cart, and send the whole order
 
 **The Turning Wheel** is a small business that sells hand-picked, imported crockery and kitchenware: printed bowl sets, novelty mugs, mandala serveware, statement trays and a silicone baby range. This repository is its storefront.
 
-The site is a single static page. It lists the 2026 catalog of **17 products in 5 categories**, shows every item's price next to its Amazon or Nestasia listing so the saving is obvious, and turns the customer's cart into a ready-to-send WhatsApp message. The seller then confirms stock, price and delivery in the chat. There is no backend, no database, no payment gateway and no build step: three hand-written files, a folder of photos, and Vercel to serve them.
+The site is a single static page. It lists the 2026 catalog of **17 products in 5 categories**, shows every item's price next to its Amazon or Nestasia listing so the saving is obvious, and turns the customer's cart into a ready-to-send WhatsApp message. The seller then confirms stock, price and delivery in the chat. There is no backend, no database, no payment gateway and no build step: a handful of hand-written HTML, CSS and JavaScript files, a folder of photos, and Vercel to serve them. The opening and the hero are rendered in 3D with [three.js](https://threejs.org), loaded from a CDN.
 
 **Design goals**
 
 | Goal | How the site meets it |
 |---|---|
-| Zero infrastructure | Plain `index.html`, `styles.css` and `app.js`, served as static files. Nothing to install, build or keep running. |
-| Transparent pricing | Every card carries a frosted-glass price card: the marketplace price struck through, our price, and a `SAVE n%` tag calculated from the two. |
+| Zero infrastructure | Plain HTML, CSS and JavaScript files served as they are. Nothing to install, build or keep running. |
+| A first screen people remember | A 3D gold TW mark that flips into a wooden cart wheel as you scroll, then rolls away to reveal the name in 3D gold. |
+| Transparent pricing | Every card shows the marketplace price struck through, our price, and the saving (`n% less`) calculated from the two. The site's average saving is calculated from the same data. |
 | Ordering without friction | Customers never type product names, quantities or totals. The cart writes the WhatsApp message for them. |
 | Easy to maintain | Products live in one array. Photos are discovered automatically from numbered files, so adding a picture needs no code change. |
 | Built for phones | Swipeable photo carousels, a slide-in cart, a full-screen menu and one tap to WhatsApp. |
 
-<img src="docs/readme/screenshots/desktop-why.jpg" alt="The 'Why The Turning Wheel' section: Hand-Picked Imports, Below Amazon Prices, Premium Quality, Transparent Pricing" width="100%" />
+<img src="docs/readme/screenshots/desktop-why.jpg" alt="Check the price yourself: the three biggest savings in the range, each with its marketplace price struck through, and the 34% average saving" width="100%" />
 
 ## See it in action
 
-Filter to a category, swipe through a product's photos, add items, adjust a quantity and open the cart:
+Scroll the hero: the gold mark flips over, becomes a wooden cart wheel, and rolls out to uncover the name:
 
 <p align="center">
-  <img src="docs/readme/demo.gif" alt="Demo: filtering to Mugs, browsing photos, adding the panda mug twice and the astronaut mug once, then opening the cart drawer with a ₹1197 estimated total" width="100%" />
+  <img src="docs/readme/demo.gif" alt="Demo: the gold TW mark flips into a wooden cart wheel while scrolling, the wheel rolls out to the right, and THE TURNING WHEEL appears in 3D gold behind it" width="100%" />
 </p>
 
 ## Catalog at a glance
@@ -107,7 +108,7 @@ Buying one of every item costs **₹7,964** here, against **₹12,674** at the l
 | 116 | 7-in-1 Silicone Baby Feeding Set \| BPA-Free, Microwave Safe \| Suction Plate, Bowl, Spoon, Fork, Cup & Bib | Baby Range | Amazon | ₹825 | ₹549 | 33% |
 | 117 | Silicone Baby Bib with Food Catcher \| Adjustable Neck, BPA-Free (6 Months–5 Years) | Baby Range | Amazon | ₹221 | ₹189 | 14% |
 
-¹ #107 has two price options. Its saving, like the `SAVE` tag on the site, is calculated from the single-piece price.
+¹ #107 has two price options. Its saving, like the `n% less` tag on the site, is calculated from the single-piece price.
 
 Listing prices are the Amazon and Nestasia prices recorded in the catalog data. Marketplace prices change over time.
 
@@ -115,36 +116,44 @@ Listing prices are the Amazon and Nestasia prices recorded in the catalog data. 
 
 ## Features
 
+### Opening and hero
+
+- **Intro.** On a black screen the TW mark fades up in brushed 3D gold, turns 180° and glides onto the hero's own mark while the black fades, so the two hand over without a jump. It plays once per browser tab and has a *Skip intro* button (<kbd>Esc</kbd> also skips).
+- **The mark becomes a wheel.** The hero stays pinned while you scroll: the mark flips over, its letters lift away, a wooden hub and twelve spokes grow out, the rim pieces fade in and the gold ring turns into an iron tyre. The finished cart wheel rolls out to the right along a thin gold line.
+- **The name, uncovered.** *The Turning Wheel* is set in Cormorant as real 3D lettering with chamfered edges and a brushed, slightly worn gold finish. It is hidden at first and uncovered left to right behind the rolling wheel.
+- **Grounded objects.** The mark and the wheel cast a soft shadow on an invisible table, so they read as solid objects on the navy background.
+- **Price proof.** *Check the price yourself* lists the three biggest savings in the range, straight from `PRODUCTS`, and the average saving across every priced piece.
+
 ### Browsing the catalog
 
-- **Category filters.** All Products, Bowls & Sets, Mugs, Serveware, Statement Pieces and Baby Range. The Bowls, Mugs, Serveware, Statement and Baby links in the navigation apply the same filter and scroll down to the catalog.
-- **Product cards.** A `#101`-style number badge, a photo carousel, the category, the title, and the price card with the marketplace price, our price and the saving.
+- **Category filters.** All, Bowls and sets, Mugs, Serveware, Statement pieces and Baby range. The Bowls, Mugs, Serveware, Statement and Baby links in the navigation apply the same filter and scroll down to the catalog.
+- **Product cards.** A `#101`-style number badge, a photo carousel, the category, a short product name, the marketplace price struck through, our price and the saving.
 - **Photo carousels.** Swipe on touch screens, drag with a mouse, or use the arrows and dots. CSS scroll-snap keeps each photo centred, a `1 / 6` counter shows the position, and a "Swipe →" hint disappears after the first interaction.
-- **Product details modal.** Clicking a card opens a larger carousel with the full title, the price card, Add to Cart, and a **Quick Order (this item only)** button that opens WhatsApp with a message about that one product.
+- **Product details modal.** Clicking a card opens a larger carousel with the short name, the full listing title, the prices, Add to cart, and an **Ask about this piece on WhatsApp** button that opens a chat about that one product.
 - **Full-screen photo viewer.** The magnifier button on any photo opens the uncropped image: scroll or pinch to zoom up to 5×, drag to pan, double-click or double-tap to toggle zoom, and swipe, click the arrows or press <kbd>←</kbd> <kbd>→</kbd> to move between photos. <kbd>Esc</kbd> closes it.
 
 ### Cart and WhatsApp checkout
 
-- **Add to Cart becomes a quantity stepper.** After the first tap, the button slides into a `− n +` control. The product's card, its modal and the cart drawer always show the same quantity.
-- **Cart badge and toast.** The cart icon in the navigation shows the number of items, and a short toast confirms each Add to Cart tap.
+- **Add to cart becomes a quantity stepper.** After the first tap, the button slides into a `− n +` control. The product's card, its modal and the cart drawer always show the same quantity.
+- **Cart badge and toast.** The cart icon in the navigation shows the number of items, and a short toast confirms each Add to cart tap.
 - **Slide-in cart drawer.** Line items with per-line totals, quantity controls, Remove, and an estimated total. An item with option-based pricing (such as #107) is listed with its price note, and the total is marked `+`.
 - **Customer details.** Name and phone are required and the address is optional. They are remembered on the customer's device for next time.
-- **One-tap order.** *Place Order on WhatsApp* checks the cart and details, then opens `wa.me` with the whole order written out.
+- **One-tap order.** *Place order on WhatsApp* checks the cart and details, then opens `wa.me` with the whole order written out.
 - **Nothing leaves the device until the customer sends it.** The cart and details are kept in `localStorage` (`ttw_cart_v1` and `ttw_customer_v1`), so they survive a reload. No server receives them.
 
-<img src="docs/readme/screenshots/desktop-cards-in-cart.jpg" alt="Product cards: the panda mug shows a quantity stepper set to 2 while the astronaut mug and casserole dish still show Add to Cart" width="100%" />
+<img src="docs/readme/screenshots/desktop-cards-in-cart.jpg" alt="Product cards: the panda mug shows a quantity stepper set to 2 while the astronaut mug still shows Add to cart" width="100%" />
 
 This is the exact message the site generates for a cart holding two panda mugs, one mandala snack plate and the gold tray:
 
 ```text
-Hi! I'd like to place an order from The Turning Wheel catalog.
+Hi, I'd like to order from The Turning Wheel.
 
 Order:
-#104 - Cute 3D Panda Coffee Mug with Lid and Glass Straw — Ceramic Kawaii Panda Cup with Handle x2 = ₹798
-#107 - Mandala Ceramic Snack Plates (Blue & Yellow) | Square Dessert Plates with Handle (8.6 Inch) x1 (₹399 (1 piece) / ₹699 (2 piece))
-#113 - Oval Metal Tray with Wooden Handle | Gold (13 x 8 Inch) x1 = ₹649
+#104 Panda mug with lid and glass straw x2 = ₹798
+#107 Blue and yellow mandala snack plates x1 (₹399 (1 piece) / ₹699 (2 piece))
+#113 Gold oval tray with wooden handle x1 = ₹649
 
-Estimated Total: ₹1447 + item(s) with custom pricing above
+Estimated total: ₹1,447 plus the items with their own pricing above
 
 Name: Customer Name
 Phone: 98XXXXXXXX
@@ -153,43 +162,51 @@ Delivery Address: Flat 4B, Example Street, City
 
 ### Look and feel
 
-- **Navy, gold and ivory.** Playfair Display for headings and prices, Inter for everything else (see [design tokens](#change-the-look)).
-- **Animated hero.** 30 drifting gold particles, statistics that count up when they scroll into view, and a bouncing scroll cue.
-- **Motion with restraint.** Cards lift on hover and fade up as they scroll into view, and the cart, modal and mobile menu slide in with eased transitions.
-- **Responsive layout.** The "Why" grid steps from 4 columns to 2 to 1. The product grid fills as many columns of at least 340 px as fit, and becomes a single column on phones. Below 768 px the links move into a slide-in menu.
+- **Navy, gold and ivory.** Manrope for the interface, Cormorant for the name, JetBrains Mono for small figures (see [Change the look](#change-the-look)). No gradient buttons, glows or all-caps labels.
+- **Quiet motion.** Headings rise in word by word, thin gold lines draw themselves across the dark sections, and a small ring marks each click. Every transition uses one easing curve.
+- **Floating navigation.** A compact bar that floats off the top edge. On phones it opens a full-height menu whose links arrive one after another.
+- **Responsive layout.** The product grid fills as many columns of at least 340 px as fit and becomes a single column on phones. Below 960 px the links move into the full-height menu, and the hero name stacks as THE / TURNING / WHEEL.
 
 ### Low maintenance
 
-- **One array of products.** Prices, titles and categories are edited in `PRODUCTS`, and the `SAVE n%` tags are calculated automatically.
+- **One array of products.** Prices, names and categories are edited in `PRODUCTS`. The `n% less` tags, the price-proof list, the product count and the average saving are all calculated from it.
 - **Photos are discovered, not configured.** Drop `1.jpg`, `2.jpg`, … into `images/<product number>/` and the carousel picks up the count, up to 20 per product.
-- **Helpful placeholders.** Until a product has photos, its carousel shows striped placeholder slides in the category's colours, labelled *"Product 104 — Image 1 · Drag your product photo here"*.
+- **Helpful placeholders.** Until a product has photos, its carousel shows striped placeholder slides in the category's colours, labelled *"Product 104, photo 1 · Drag your product photo here"*.
 
 ## Screenshots
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/readme/screenshots/desktop-hero.jpg" alt="Home page hero with the logo, tagline, buttons and counters" /></td>
+    <td width="50%"><img src="docs/readme/screenshots/desktop-hero.jpg" alt="Hero: the gold 3D TW mark standing on its shadow above the headline and the Browse the catalog button" /></td>
+    <td width="50%"><img src="docs/readme/screenshots/desktop-wheel.jpg" alt="Hero mid-scroll: the mark has become a wooden cart wheel with an iron tyre" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Hero</b>: the gold mark on first load</td>
+    <td align="center"><b>Scrolling</b>: the mark becomes a cart wheel</td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/readme/screenshots/desktop-name.jpg" alt="Hero after the wheel has rolled out: THE TURNING WHEEL in 3D gold lettering" /></td>
     <td width="50%"><img src="docs/readme/screenshots/desktop-catalog.jpg" alt="Product catalog with category filters and the first row of product cards" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Home</b>: tagline, calls to action and animated counters</td>
-    <td align="center"><b>Catalog</b>: category filters and price cards</td>
+    <td align="center"><b>The name</b>: uncovered as the wheel rolls away</td>
+    <td align="center"><b>Catalog</b>: filters, short names and struck-through prices</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/readme/screenshots/desktop-modal.jpg" alt="Product details modal for the oval gold tray, saving 59%" /></td>
+    <td width="50%"><img src="docs/readme/screenshots/desktop-modal.jpg" alt="Product details modal for the gold oval tray: ₹649 against ₹1,590 on Nestasia, 59% less" /></td>
     <td width="50%"><img src="docs/readme/screenshots/desktop-lightbox.jpg" alt="Full-screen photo viewer showing the gold tray, photo 1 of 5" /></td>
   </tr>
   <tr>
-    <td align="center"><b>Product details</b>: large carousel, Add to Cart and Quick Order</td>
+    <td align="center"><b>Product details</b>: large carousel, Add to cart and Ask on WhatsApp</td>
     <td align="center"><b>Photo viewer</b>: zoom, pan and swipe through photos</td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/readme/screenshots/desktop-cart.jpg" alt="Cart drawer with three products, the customer details form and a ₹1926 estimated total" /></td>
-    <td width="50%"><img src="docs/readme/screenshots/desktop-order.jpg" alt="How to Order section with three steps and WhatsApp contact cards" /></td>
+    <td width="50%"><img src="docs/readme/screenshots/desktop-cart.jpg" alt="Cart drawer with three products, the customer details form and a ₹1,447 + estimated total" /></td>
+    <td width="50%"><img src="docs/readme/screenshots/desktop-order.jpg" alt="How ordering works: three steps and WhatsApp contact cards" /></td>
   </tr>
   <tr>
     <td align="center"><b>Cart drawer</b>: quantities, details and one-tap WhatsApp order</td>
-    <td align="center"><b>How to order</b>: three steps and WhatsApp contacts</td>
+    <td align="center"><b>How ordering works</b>: three steps and WhatsApp contacts</td>
   </tr>
 </table>
 
@@ -197,9 +214,9 @@ Delivery Address: Flat 4B, Example Street, City
 
 <table>
   <tr>
-    <td width="25%"><img src="docs/readme/screenshots/mobile-hero.jpg" alt="Mobile home screen" /></td>
+    <td width="25%"><img src="docs/readme/screenshots/mobile-hero.jpg" alt="Mobile hero with the gold mark" /></td>
     <td width="25%"><img src="docs/readme/screenshots/mobile-card.jpg" alt="Mobile product card" /></td>
-    <td width="25%"><img src="docs/readme/screenshots/mobile-menu.jpg" alt="Mobile slide-in menu" /></td>
+    <td width="25%"><img src="docs/readme/screenshots/mobile-menu.jpg" alt="Mobile full-height menu" /></td>
     <td width="25%"><img src="docs/readme/screenshots/mobile-cart.jpg" alt="Mobile cart drawer" /></td>
   </tr>
   <tr>
@@ -220,30 +237,34 @@ There is no server-side code. Vercel serves the files as they are, and everythin
 flowchart LR
     subgraph vercel["Vercel · static files, no build step"]
         html["index.html<br/>markup for every section"]
-        css["styles.css<br/>design tokens + layout"]
-        js["app.js<br/>PRODUCTS data + all behaviour"]
+        css["styles.css + landing.css<br/>tokens, catalog, page sections"]
+        js["app.js<br/>PRODUCTS data + catalog and cart"]
+        scene["intro.js · hero-scene.js<br/>logo-shapes.js · effects.js"]
         img[("images/101 … 117<br/>product photos")]
     end
     subgraph browser["Customer's browser"]
         ui["One-page catalog<br/>filters · carousels · modal · cart"]
         ls[("localStorage<br/>cart + customer details")]
     end
-    fonts["Google Fonts<br/>Playfair Display · Inter"]
+    fonts["Google Fonts<br/>Manrope · Cormorant · JetBrains Mono"]
+    cdn["jsDelivr<br/>three.js + Cormorant TTF for the 3D name"]
     wa["WhatsApp chat<br/>pre-filled order"]
     seller(["Seller confirms<br/>price and delivery"])
 
     html --> ui
     css --> ui
     js --> ui
+    scene --> ui
     img --> ui
     fonts -.-> ui
+    cdn -.-> scene
     ui <--> ls
-    ui -- "Place Order" --> wa
+    ui -- "Place order" --> wa
     wa --> seller
 
     classDef brand fill:#0e1b2c,stroke:#c9a24b,color:#f7f3ea
     classDef gold fill:#c9a24b,stroke:#a07e30,color:#0e1b2c
-    class js,ui brand
+    class js,scene,ui brand
     class wa gold
 ```
 
@@ -258,7 +279,8 @@ sequenceDiagram
     participant A as app.js
     participant F as Vercel (static files)
     participant L as localStorage
-    B->>F: GET index.html, styles.css, app.js, l2.png
+    B->>F: GET index.html, styles.css, landing.css, app.js, effects.js, l2.png
+    B->>F: GET hero-scene.js, intro.js, logo-shapes.js (three.js from jsDelivr)
     B->>A: DOMContentLoaded
     A->>B: Show "Loading catalog…"
     par All 17 products at once
@@ -268,7 +290,7 @@ sequenceDiagram
         end
     end
     A->>B: Render 17 product cards with the detected photo counts
-    A->>B: Wire carousels, filters, modal, nav, particles, counters, scroll reveal
+    A->>B: Wire carousels, filters, modal, nav, stats, price proof, scroll reveal
     A->>L: Read ttw_cart_v1 and ttw_customer_v1
     A->>B: Refresh cart badge, totals and Add-to-Cart buttons
 ```
@@ -285,10 +307,10 @@ sequenceDiagram
     participant W as WhatsApp
     actor T as The Turning Wheel
     C->>S: Browse and filter the catalog, open product details
-    C->>S: Add to Cart, then adjust quantities with − / +
+    C->>S: Add to cart, then adjust quantities with − / +
     S->>L: Save cart as { productNo: qty }
     C->>S: Open the cart, enter name, phone and (optional) address
-    C->>S: Tap "Place Order on WhatsApp"
+    C->>S: Tap "Place order on WhatsApp"
     alt Cart empty, or name / phone missing
         S-->>C: Toast asks for what is missing
     else Everything filled in
@@ -299,14 +321,14 @@ sequenceDiagram
     end
 ```
 
-### The Add to Cart control
+### The Add to cart control
 
 ```mermaid
 stateDiagram-v2
-    state "Add to Cart button" as Add
+    state "Add to cart button" as Add
     state "Quantity stepper  − n +" as Step
     [*] --> Add: product not in cart
-    Add --> Step: Add to Cart (qty 1)
+    Add --> Step: Add to cart (qty 1)
     Step --> Step: plus, or minus while qty > 1
     Step --> Add: minus at qty 1, or Remove in the drawer
     note right of Step
@@ -323,33 +345,50 @@ stateDiagram-v2
 | Area | Functions and constants | What they do |
 |---|---|---|
 | Data | `PRODUCTS`, `CATEGORY_COLORS` | Catalog entries, and the placeholder colours for each category |
-| Rendering | `renderProductCard`, `renderModal`, `initProductsGrid` | Build card and modal HTML, including the price card and `SAVE n%` tag |
+| Rendering | `renderProductCard`, `renderModal`, `initProductsGrid`, `inr` | Build card and modal HTML with the struck-through marketplace price and `n% less` tag; `inr` formats every price as ₹1,590 |
 | Photos | `probeImageExists`, `detectPhotoCount`, `detectAllPhotoCounts`, `MAX_PHOTOS_PER_PRODUCT` | Count each product's numbered photos before the grid renders |
 | Carousels | `initCarousels(scope)` | Arrows, dots, touch swipe, mouse drag and scroll-snap sync. Binds each track once, and the modal passes only its own scope |
 | Filters and navigation | `initFilters`, `initCategoryNavLinks`, `initNav`, `initSmoothScroll` | Category filtering, nav links that filter, the sticky nav and mobile menu, smooth anchor scrolling |
 | Modal and photo viewer | `initModal`, `initLightbox` | Product details; full-screen zoom, pan and swipe viewer |
-| Hero effects | `initParticles`, `initCounters`, `initScrollReveal` | Floating particles, count-up statistics, fade-up reveals |
+| Page figures | `initStats`, `renderPriceProof`, `initScrollReveal` | Product count and average and biggest saving, the three biggest savings list, fade-up reveals |
 | Cart and checkout | `loadCart`, `saveCart`, `addToCart`, `updateCartQty`, `removeFromCart`, `computeCartTotal`, `renderCartItems`, `refreshCartUI`, `syncCartControls`, `buildWhatsappOrderMessage`, `showToast`, `initCart` | Cart state and persistence, the drawer, validation, and the WhatsApp message |
+
+The 3D scenes and page effects live in their own files:
+
+| File | What it does |
+|---|---|
+| `logo-shapes.js` | The TW mark traced from `l2.png` as three.js shapes, and the brushed-gold texture both scenes share |
+| `intro.js` | The once-per-tab opening: the mark on black, the 180° turn, and the glide onto the hero mark (`window.twHeroMark` says where it sits) |
+| `hero-scene.js` | The pinned hero: mark → cart wheel → roll out, the soft shadow, and the 3D gold name built from Cormorant and uncovered by a clipping plane |
+| `effects.js` | Word-by-word headings (`data-words`), self-drawing lines and corner marks (`data-frame`), and the click ring |
 
 And `index.html` is one page made of these blocks:
 
 | Block | Element | Purpose |
 |---|---|---|
-| Navigation | `nav#nav` | Logo, category links, Order Now, cart button with badge, mobile menu toggle |
-| Hero | `section#hero` | Badge, logo, title, tagline, two calls to action, counters |
-| Why | `section#why` | Four value propositions |
+| Intro | `#intro` | The opening overlay and its Skip intro button |
+| Navigation | `nav#nav` | Logo, category links, FAQ, cart button with badge, mobile menu toggle |
+| Hero | `section#hero` | Pinned stage with the 3D canvas, the name (page text kept for screen readers), headline, Browse the catalog and the live figures |
+| Price proof | `section#why` | Check the price yourself: three biggest savings and three plain facts |
 | Catalog | `section#catalog` | Filter buttons and `#productsGrid`, which `app.js` fills |
-| How to order | `section#order` | Three steps and WhatsApp contact cards |
-| Footer | `footer.footer` | Brand and copyright |
+| How ordering works | `section#order` | Three steps, Open your cart and WhatsApp contact cards |
+| FAQ | `section#faq` | Common questions, in plain question and answer form |
+| Final call to action | `section.final-cta` | Browse the catalog again |
+| Footer | `footer.footer` | Brand, links and copyright |
 | Overlays | `#productModal`, `#cartOverlay`, `#lightboxOverlay`, `#cartToast` | Product details, cart drawer, photo viewer, toast messages |
 
 ## Project structure
 
 ```text
 the_turning_wheel/
-├── index.html            # the whole page: nav, hero, why, catalog, how to order, footer, overlays
-├── styles.css            # design tokens in :root, every component, responsive and reduced-motion rules
-├── app.js                # product data and all behaviour (no dependencies, no build)
+├── index.html            # the whole page: intro, nav, hero, price proof, catalog, ordering, FAQ, footer, overlays
+├── styles.css            # base tokens in :root, catalog, cards, modal, cart and photo viewer
+├── landing.css           # type styles, spacing scale, nav, hero, page sections and effects
+├── app.js                # product data, catalog and cart behaviour (no dependencies, no build)
+├── intro.js              # the 3D opening (three.js module)
+├── hero-scene.js         # the 3D hero: mark → wheel → name (three.js module)
+├── logo-shapes.js        # the TW mark as 3D shapes, shared by intro and hero
+├── effects.js            # word-by-word headings, drawn lines, click ring
 ├── l2.png                # logo (740 × 740, transparent)
 ├── images/
 │   ├── 101/              # photos for product #101: 1.jpg, 2.jpg, 3.jpg …
@@ -368,13 +407,14 @@ the_turning_wheel/
 | Layer | Choice |
 |---|---|
 | Markup | Semantic HTML5 in a single `index.html` |
-| Styling | Hand-written CSS with custom properties, Grid and Flexbox, `aspect-ratio`, `backdrop-filter`, scroll-snap |
-| Behaviour | Vanilla JavaScript: `async`/`await`, `IntersectionObserver`, Pointer Events, `localStorage` |
-| Fonts | [Playfair Display](https://fonts.google.com/specimen/Playfair+Display) and [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts |
+| Styling | Hand-written CSS with custom properties, Grid and Flexbox, `position: sticky`, `aspect-ratio`, `backdrop-filter`, scroll-snap |
+| Behaviour | Vanilla JavaScript: `async`/`await`, `IntersectionObserver`, `ResizeObserver`, Pointer Events, `localStorage` |
+| 3D | [three.js](https://threejs.org) r160 as ES modules through an import map: extruded shapes, soft shadows, bloom in the intro, a clipping plane for the name reveal |
+| Fonts | [Manrope](https://fonts.google.com/specimen/Manrope), [Cormorant](https://fonts.google.com/specimen/Cormorant) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) from Google Fonts; icons from [Phosphor](https://phosphoricons.com) |
 | Ordering | WhatsApp click-to-chat links (`https://wa.me/<number>?text=…`) |
 | Hosting and analytics | [Vercel](https://vercel.com) static hosting with Vercel Web Analytics |
 
-No framework, bundler or package is needed to run the site.
+No framework, bundler or package install is needed to run the site. three.js, the fonts and the icons load from public CDNs.
 
 ## Run it locally
 
@@ -393,6 +433,7 @@ Then open <http://localhost:8000>.
 - Opening `index.html` straight from disk also works. A local server is closer to how Vercel serves the site.
 - The analytics script at `/_vercel/insights/script.js` only exists on Vercel, so a 404 for it during local testing is expected and harmless.
 - To start with an empty cart, clear the `ttw_cart_v1` and `ttw_customer_v1` keys from the browser's local storage.
+- The intro plays once per browser tab. Open a new tab (or clear the `tw-intro` key in session storage) to see it again.
 
 ## Managing the catalog
 
@@ -405,10 +446,11 @@ Products live in the `PRODUCTS` array at the top of [`app.js`](app.js):
   no: 113,                       // product number: shown as #113, and the photo folder name
   section: "Statement Pieces",   // category label shown on the card and in the modal
   category: "statement",         // filter key: bowls | mugs | serveware | statement | baby
-  title: "Oval Metal Tray with Wooden Handle | Gold (13 x 8 Inch)",
+  title: "Oval Metal Tray with Wooden Handle | Gold (13 x 8 Inch)",   // full listing title, shown small in the modal
+  name: "Gold oval tray with wooden handle",                        // short name on cards, cart and WhatsApp messages
   platform: "Nestasia",          // marketplace the price is compared with
   listPrice: 1590,               // marketplace price in ₹
-  ourPrice: 649,                 // our price in ₹ (the SAVE % is calculated from these two)
+  ourPrice: 649,                 // our price in ₹ (the n% less tag is calculated from these two)
   imageCount: 3,                 // placeholder slides to show until real photos exist
 },
 ```
@@ -417,13 +459,13 @@ For a product sold in more than one option, replace `ourPrice` with a price note
 
 ```js
 ourPriceNote: "₹399 (1 piece) / ₹699 (2 piece)",   // shown as the price
-ourPriceSingle: 399,                               // used for the SAVE % tag
+ourPriceSingle: 399,                               // used for the n% less tag
 ```
 
 Products priced this way are left out of the cart's numeric total. The drawer marks the total with `+`, and the WhatsApp message lists the item with its price note.
 
 > [!NOTE]
-> The hero counters ("17 Premium Products", "% Avg Savings" and "% Authentic") are fixed numbers in the `data-count` attributes in `index.html`. Update them when the catalog changes.
+> The product count, the average and biggest saving and the price-proof list are calculated from `PRODUCTS` when the page loads, so they stay correct when prices change. The final call to action's "17 pieces" is filled in the same way.
 
 ### Add photos
 
@@ -466,24 +508,20 @@ Numbers are written in international format without `+` or spaces (for example `
 | Where | What it controls |
 |---|---|
 | `ORDER_WHATSAPP_NUMBER` in `app.js` | The number that receives cart orders |
-| The Quick Order link inside `renderModal()` in `app.js` | The number for single-item Quick Orders, written into the link directly |
-| The three `.whatsapp-card` links in the `#order` section of `index.html` | The contact cards under "How to Order" |
+| The *Ask about this piece on WhatsApp* link inside `renderModal()` in `app.js` | The number for single-item questions, written into the link directly |
+| The three `.wa-card` links in the `#order` section of `index.html` | The contact cards under "How ordering works" |
 
 ### Change the look
 
-All colours, fonts, spacing, corner radii and animation timings are CSS custom properties in the `:root` block of [`styles.css`](styles.css):
+Colours live as custom properties in the `:root` block of [`styles.css`](styles.css); the type styles, spacing scale and easing for the page sections are at the top of [`landing.css`](landing.css).
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/charts/design-tokens-dark.svg" />
-  <img src="docs/readme/charts/design-tokens-light.svg" alt="Design tokens: navy, gold and neutral colour swatches with their CSS variable names and hex values, plus Playfair Display and Inter type samples" width="100%" />
-</picture>
-
-| Token group | Values |
+| Group | Values |
 |---|---|
-| Spacing | `--space-xs` 4 px · `--space-sm` 8 · `--space-md` 16 · `--space-lg` 24 · `--space-xl` 40 · `--space-2xl` 64 · `--space-3xl` 96 |
-| Radius | `--radius-sm` 8 px · `--radius-md` 12 · `--radius-lg` 20 · `--radius-xl` 28 · `--radius-full` |
-| Motion | `--ease-out` `cubic-bezier(0.16, 1, 0.3, 1)` · `--ease-spring` `cubic-bezier(0.34, 1.56, 0.64, 1)` · 200 / 350 / 600 ms |
-| Layout | `--nav-height` 72 px (64 px on small screens) |
+| Colour | `--navy` `#0e1b2c` · `--navy-deep` `#0a1420` · `--gold` `#c9a24b` · `--gold-light` `#e8cf8a` · `--ivory` `#f7f3ea` |
+| Type | Manrope for the interface, Cormorant for the name, JetBrains Mono for small figures. Named styles such as `.heading-2`, `.title-1`, `.body-6` and `.meta` sit on the Tailwind type scale |
+| Spacing | `--s-50` 4 px · `--s-75` 8 · `--s-100` 12 · `--s-200` 16 · `--s-300` 24 · `--s-400` 32 · `--s-500` 40 · `--s-600` 48 · `--s-700` 64 · `--s-800` 80 · `--s-900` 96 |
+| Motion | One curve, `--curve` `cubic-bezier(0.22, 1, 0.36, 1)`; 160 ms for hover and press, 300 to 500 ms for entrances |
+| 3D gold | The mark's and the name's materials are in `hero-scene.js` (and the mark's in `intro.js`): base colour, metalness, roughness and the brushed and worn textures |
 
 ## Deployment
 
@@ -497,11 +535,12 @@ The site runs on any static host, such as Netlify, Cloudflare Pages or GitHub Pa
 
 ## Accessibility and browser support
 
-- **Keyboard.** <kbd>Esc</kbd> closes the product modal, the cart and the photo viewer, and <kbd>←</kbd> <kbd>→</kbd> step through photos in the viewer.
+- **Keyboard.** <kbd>Esc</kbd> skips the intro and closes the menu, the product modal, the cart and the photo viewer, and <kbd>←</kbd> <kbd>→</kbd> step through photos in the viewer. A *Skip to content* link appears on the first <kbd>Tab</kbd>.
 - **Screen readers.** The cart, menu, carousel, quantity, zoom and viewer buttons carry `aria-label`s, the cart drawer is a labelled `role="dialog"`, and every product photo has descriptive `alt` text.
-- **Reduced motion.** With `prefers-reduced-motion: reduce`, CSS animations and transitions are cut to almost nothing.
-- **Touch.** On devices without hover, cards skip the hover lift and give press feedback instead, and carousel arrows stay visible.
-- **Browsers.** Current versions of Chrome, Edge, Firefox and Safari on desktop and mobile. The site relies on `IntersectionObserver`, CSS `aspect-ratio`, `backdrop-filter` and Pointer Events.
+- **Reduced motion.** With `prefers-reduced-motion: reduce`, the intro is skipped, the hero is not pinned and shows the mark still, the name is shown from the start instead of being uncovered, and other animations are cut to almost nothing.
+- **Screen readers.** The 3D canvases are hidden from assistive technology; the brand name and headline stay in the page as real text.
+- **Touch.** On devices without hover, cards give press feedback instead of hover states, and carousel arrows stay visible. The click ring is mouse-only.
+- **Browsers.** Current versions of Chrome, Edge, Firefox and Safari on desktop and mobile. The site relies on `IntersectionObserver`, CSS `aspect-ratio`, `backdrop-filter` and Pointer Events. The intro and hero need WebGL; without it, or if three.js cannot load, the intro is skipped and the hero shows the logo image and the name as page text.
 
 ## Team
 

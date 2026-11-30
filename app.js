@@ -3,12 +3,15 @@
    Premium Imported Crockery & Kitchenware Catalog
    ════════════════════════════════════════════════════ */
 // ── Product Data (from verified catalog) ──
+// One rupee format everywhere: ₹1,590
+const inr = (n) => `₹${n.toLocaleString('en-IN')}`;
 const PRODUCTS = [
   {
     no: 101,
     section: "Bowls & Sets",
     category: "bowls",
     title: "Ceramic Bohemia-inspired Japanese Colourful Printed Bowls | Set of 4 (Gift Boxed)",
+    name: "Bohemia printed bowls, set of 4 (gift box)",
     platform: "Amazon",
     listPrice: 799,
     ourPrice: 479,
@@ -19,6 +22,7 @@ const PRODUCTS = [
     section: "Bowls & Sets",
     category: "bowls",
     title: "Ceramic Bohemia-inspired Japanese Colourful Printed Bowls | Set of 4 (Premium Gift Pack)",
+    name: "Bohemia printed bowls, set of 4 (premium gift pack)",
     platform: "Amazon",
     listPrice: 789,
     ourPrice: 479,
@@ -29,6 +33,7 @@ const PRODUCTS = [
     section: "Bowls & Sets",
     category: "bowls",
     title: "Printed Ceramic Bowl Set with Lids | Multipurpose Food Storage & Serving Bowls | Microwave & Dishwasher Safe (Set of 3, Multisize)",
+    name: "Printed bowls with lids, set of 3",
     platform: "Amazon",
     listPrice: 489,
     ourPrice: 389,
@@ -38,7 +43,8 @@ const PRODUCTS = [
     no: 104,
     section: "Mugs Collection",
     category: "mugs",
-    title: "Cute 3D Panda Coffee Mug with Lid and Glass Straw — Ceramic Kawaii Panda Cup with Handle",
+    title: "Cute 3D Panda Coffee Mug with Lid and Glass Straw, Ceramic Kawaii Panda Cup with Handle",
+    name: "Panda mug with lid and glass straw",
     platform: "Amazon",
     listPrice: 599,
     ourPrice: 399,
@@ -49,6 +55,7 @@ const PRODUCTS = [
     section: "Mugs Collection",
     category: "mugs",
     title: "3D Astronaut Ceramic Mug with Lid and Spoon | Planet Coffee Mug (400ml, Blue)",
+    name: "Astronaut mug with lid and spoon",
     platform: "Amazon",
     listPrice: 599,
     ourPrice: 399,
@@ -59,6 +66,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Ceramic Casserole Dish with Lid | Oven Safe, Heat Resistant Cookware",
+    name: "Ceramic casserole with lid",
     platform: "Amazon",
     listPrice: 500,
     ourPrice: 450,
@@ -69,6 +77,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Mandala Ceramic Snack Plates (Blue & Yellow) | Square Dessert Plates with Handle (8.6 Inch)",
+    name: "Blue and yellow mandala snack plates",
     platform: "Nestasia",
     listPrice: 490,
     ourPriceNote: "₹399 (1 piece) / ₹699 (2 piece)",
@@ -80,6 +89,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Ceramic Serving Platter with Handles | Blue Mandala Print (10.8 Inch)",
+    name: "Blue mandala serving platter",
     platform: "Amazon",
     listPrice: 645,
     ourPrice: 449,
@@ -90,6 +100,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Serving Platter with Built-in Dip | Snack Sushi Appetizer Tray for Momos & Nachos (Pack of 2)",
+    name: "Platters with a built in dip, pack of 2",
     platform: "Amazon",
     listPrice: 620,
     ourPrice: 449,
@@ -100,6 +111,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Mandala Melange Ceramic Serving Platter | Square Shape",
+    name: "Mandala melange square platter",
     platform: "Nestasia",
     listPrice: 790,
     ourPrice: 499,
@@ -110,6 +122,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Nitori Shell Serving Plate with Built-in Dip Holder | Snack Sushi Appetizer Tray",
+    name: "Shell platter with dip holder",
     platform: "Amazon",
     listPrice: 620,
     ourPrice: 449,
@@ -120,6 +133,7 @@ const PRODUCTS = [
     section: "Serveware",
     category: "serveware",
     title: "Ceramic Snack Bowl with Handle | White & Blue | Microwave & Dishwasher Safe",
+    name: "White and blue snack bowl",
     platform: "Amazon",
     listPrice: 699,
     ourPrice: 399,
@@ -130,6 +144,7 @@ const PRODUCTS = [
     section: "Statement Pieces",
     category: "statement",
     title: "Oval Metal Tray with Wooden Handle | Gold (13 x 8 Inch)",
+    name: "Gold oval tray with wooden handle",
     platform: "Nestasia",
     listPrice: 1590,
     ourPrice: 649,
@@ -140,6 +155,7 @@ const PRODUCTS = [
     section: "Statement Pieces",
     category: "statement",
     title: "Ceramic Serving Platter | 4 Small Leaf-Shaped Plates with 1 Wooden Tray (Blue & White)",
+    name: "Four leaf plates on a wooden tray",
     platform: "Amazon",
     listPrice: 1750,
     ourPrice: 999,
@@ -150,6 +166,7 @@ const PRODUCTS = [
     section: "Baby Range",
     category: "baby",
     title: "Crab Silicone Suction Plate with Spoon and Fork Set | BPA-Free | 6+ Months",
+    name: "Crab suction plate with spoon and fork",
     platform: "Amazon",
     listPrice: 649,
     ourPrice: 339,
@@ -160,6 +177,7 @@ const PRODUCTS = [
     section: "Baby Range",
     category: "baby",
     title: "7-in-1 Silicone Baby Feeding Set | BPA-Free, Microwave Safe | Suction Plate, Bowl, Spoon, Fork, Cup & Bib",
+    name: "Silicone feeding set, 7 in 1",
     platform: "Amazon",
     listPrice: 825,
     ourPrice: 549,
@@ -170,6 +188,7 @@ const PRODUCTS = [
     section: "Baby Range",
     category: "baby",
     title: "Silicone Baby Bib with Food Catcher | Adjustable Neck, BPA-Free (6 Months–5 Years)",
+    name: "Silicone bib with food catcher",
     platform: "Amazon",
     listPrice: 221,
     ourPrice: 189,
@@ -196,14 +215,14 @@ function renderProductCard(product) {
   for (let i = 0; i < product.imageCount; i++) {
     slides += `
       <div class="carousel-slide" style="background: repeating-linear-gradient(45deg, ${colors.bg1}, ${colors.bg1} 12px, ${colors.bg2} 12px, ${colors.bg2} 24px);">
-        <img src="images/${product.no}/${i + 1}.jpg" alt="${product.title} — photo ${i + 1}" class="product-photo" loading="lazy"
+        <img src="images/${product.no}/${i + 1}.jpg" alt="${product.name}, photo ${i + 1}" class="product-photo" loading="lazy"
              onload="this.closest('.carousel-slide').classList.add('has-photo')"
              onerror="this.style.display='none'">
         <button class="photo-zoom-btn" type="button" aria-label="View full image" data-product-no="${product.no}" data-index="${i}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
         </button>
         <span class="slide-indicator">${i + 1} / ${product.imageCount}</span>
-        <div class="placeholder-label">Product ${product.no} — Image ${i + 1}</div>
+        <div class="placeholder-label">Product ${product.no}, photo ${i + 1}</div>
         <div class="placeholder-sub">Drag your product photo here</div>
       </div>`;
   }
@@ -217,17 +236,17 @@ function renderProductCard(product) {
   if (product.ourPriceNote) {
     priceHtml = `
       <div class="price-our">
-        <span class="price-our-label">Our Price</span>
+        <span class="price-our-label">Our price</span>
         <span class="price-our-amount multi-price">${product.ourPriceNote}</span>
       </div>${savePercent ? `
-      <span class="save-tag">SAVE ${savePercent}%</span>` : ''}`;
+      <span class="save-tag">${savePercent}% less</span>` : ''}`;
   } else {
     priceHtml = `
       <div class="price-our">
-        <span class="price-our-label">Our Price</span>
-        <span class="price-our-amount">₹${product.ourPrice}</span>
+        <span class="price-our-label">Our price</span>
+        <span class="price-our-amount">${inr(product.ourPrice)}</span>
       </div>
-      <span class="save-tag">SAVE ${savePercent}%</span>`;
+      <span class="save-tag">${savePercent}% less</span>`;
   }
   return `
     <article class="product-card" data-category="${product.category}" data-product="${product.no}" id="product-${product.no}">
@@ -248,11 +267,11 @@ function renderProductCard(product) {
       </div>
       <div class="card-details">
         <div class="card-category">${product.section}</div>
-        <h3 class="card-title">${product.title}</h3>
+        <h3 class="card-title">${product.name}</h3>
         <div class="price-card">
           <div class="price-platform">
-            <span class="price-platform-name">${product.platform}</span>
-            <span class="price-platform-amount">₹${product.listPrice}</span>
+            <span class="price-platform-name">On ${product.platform}</span>
+            <span class="price-platform-amount">${inr(product.listPrice)}</span>
           </div>
           ${priceHtml}
         </div>
@@ -260,7 +279,7 @@ function renderProductCard(product) {
           <div class="cart-control" data-product-no="${product.no}">
             <button class="add-to-cart-btn" type="button" data-product-no="${product.no}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-              Add to Cart
+              Add to cart
             </button>
             <div class="qty-stepper cart-stepper" data-product-no="${product.no}">
               <button class="qty-btn minus" type="button" aria-label="Decrease quantity">−</button>
@@ -283,14 +302,14 @@ function renderModal(product) {
   for (let i = 0; i < product.imageCount; i++) {
     slides += `
       <div class="carousel-slide" style="background: repeating-linear-gradient(45deg, ${colors.bg1}, ${colors.bg1} 14px, ${colors.bg2} 14px, ${colors.bg2} 28px);">
-        <img src="images/${product.no}/${i + 1}.jpg" alt="${product.title} — photo ${i + 1}" class="product-photo" loading="lazy"
+        <img src="images/${product.no}/${i + 1}.jpg" alt="${product.name}, photo ${i + 1}" class="product-photo" loading="lazy"
              onload="this.closest('.carousel-slide').classList.add('has-photo')"
              onerror="this.style.display='none'">
         <button class="photo-zoom-btn" type="button" aria-label="View full image" data-product-no="${product.no}" data-index="${i}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path><path d="M11 8v6"></path><path d="M8 11h6"></path></svg>
         </button>
         <span class="slide-indicator">${i + 1} / ${product.imageCount}</span>
-        <div class="placeholder-label">Product ${product.no} — Image ${i + 1}</div>
+        <div class="placeholder-label">Product ${product.no}, photo ${i + 1}</div>
         <div class="placeholder-sub">High resolution product photo</div>
       </div>`;
   }
@@ -302,20 +321,20 @@ function renderModal(product) {
   if (product.ourPriceNote) {
     priceHtml = `
       <div class="price-our">
-        <span class="price-our-label">Our Price</span>
+        <span class="price-our-label">Our price</span>
         <span class="price-our-amount multi-price">${product.ourPriceNote}</span>
       </div>${savePercent ? `
-      <span class="save-tag">SAVE ${savePercent}%</span>` : ''}`;
+      <span class="save-tag">${savePercent}% less</span>` : ''}`;
   } else {
     priceHtml = `
       <div class="price-our">
-        <span class="price-our-label">Our Price</span>
-        <span class="price-our-amount">₹${product.ourPrice}</span>
+        <span class="price-our-label">Our price</span>
+        <span class="price-our-amount">${inr(product.ourPrice)}</span>
       </div>
-      <span class="save-tag">SAVE ${savePercent}%</span>`;
+      <span class="save-tag">${savePercent}% less</span>`;
   }
   const whatsappMsg = encodeURIComponent(
-    `Hi! I'm interested in product #${product.no} — ${product.title}. Please share availability and details.`
+    `Hi, I'd like to know more about #${product.no}, ${product.name}. Is it in stock?`
   );
   return `
     <div class="modal-carousel">
@@ -328,12 +347,13 @@ function renderModal(product) {
         ${dots}
       </div>
     </div>
-    <div class="modal-product-number">#${product.no} — ${product.section}</div>
-    <h2 class="modal-product-title">${product.title}</h2>
+    <div class="modal-product-number">#${product.no} · ${product.section}</div>
+    <h2 class="modal-product-title">${product.name}</h2>
+    <p class="modal-product-detail">${product.title}</p>
     <div class="modal-price-card price-card">
       <div class="price-platform">
-        <span class="price-platform-name">${product.platform} Price</span>
-        <span class="price-platform-amount">₹${product.listPrice}</span>
+        <span class="price-platform-name">On ${product.platform}</span>
+        <span class="price-platform-amount">${inr(product.listPrice)}</span>
       </div>
       ${priceHtml}
     </div>
@@ -341,7 +361,7 @@ function renderModal(product) {
       <div class="cart-control" data-product-no="${product.no}">
         <button class="add-to-cart-btn" type="button" data-product-no="${product.no}">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-          Add to Cart
+          Add to cart
         </button>
         <div class="qty-stepper cart-stepper" data-product-no="${product.no}">
           <button class="qty-btn minus" type="button" aria-label="Decrease quantity">−</button>
@@ -352,7 +372,7 @@ function renderModal(product) {
     </div>
     <a href="https://wa.me/916351789012?text=${whatsappMsg}" target="_blank" rel="noopener" class="modal-whatsapp-btn">
       <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-      Quick Order (this item only)
+      Ask about this piece on WhatsApp
     </a>`;
 }
 // ── Auto-detect photo count per product ──
@@ -848,69 +868,54 @@ function initLightbox() {
 }
 // ── Navigation ──
 function initNav() {
-  const nav = document.getElementById('nav');
   const toggle = document.getElementById('navToggle');
   const links = document.getElementById('navLinks');
-  // Scroll effect
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const scrollY = window.scrollY;
-    nav.classList.toggle('scrolled', scrollY > 50);
-    lastScroll = scrollY;
-  }, { passive: true });
-  // Mobile toggle
-  toggle.addEventListener('click', () => {
-    toggle.classList.toggle('active');
-    links.classList.toggle('open');
-  });
-  // Close on link click
-  links.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      toggle.classList.remove('active');
-      links.classList.remove('open');
-    });
+  const setOpen = (open) => {
+    toggle.classList.toggle('active', open);
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  toggle.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+  links.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && links.classList.contains('open')) setOpen(false);
   });
 }
-// ── Hero Particles ──
-function initParticles() {
-  const container = document.getElementById('heroParticles');
-  for (let i = 0; i < 30; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'hero-particle';
-    particle.style.left = `${Math.random() * 100}%`;
-    particle.style.animationDelay = `${Math.random() * 8}s`;
-    particle.style.animationDuration = `${6 + Math.random() * 6}s`;
-    particle.style.width = `${2 + Math.random() * 3}px`;
-    particle.style.height = particle.style.width;
-    container.appendChild(particle);
-  }
+// ── Catalog stats: worked out from PRODUCTS so the page never overstates savings ──
+function initStats() {
+  const savings = PRODUCTS.filter((p) => p.listPrice && p.ourPrice).map((p) => 1 - p.ourPrice / p.listPrice);
+  const values = {
+    count: String(PRODUCTS.length),
+    avg: `${Math.round((savings.reduce((a, b) => a + b, 0) / savings.length) * 100)}%`,
+    max: `${Math.round(Math.max(...savings) * 100)}%`,
+    priced: String(savings.length),
+  };
+  document.querySelectorAll('[data-stat]').forEach((el) => {
+    if (values[el.dataset.stat]) el.textContent = values[el.dataset.stat];
+  });
 }
-// ── Hero Counter Animation ──
-function initCounters() {
-  const counters = document.querySelectorAll('.hero-stat-number');
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          const el = entry.target;
-          const target = parseInt(el.dataset.count);
-          let current = 0;
-          const increment = target / 40;
-          const timer = setInterval(() => {
-            current += increment;
-            if (current >= target) {
-              current = target;
-              clearInterval(timer);
-            }
-            el.textContent = Math.round(current);
-          }, 30);
-          observer.unobserve(el);
-        }
-      });
-    },
-    { threshold: 0.5 }
-  );
-  counters.forEach((c) => observer.observe(c));
+// ── Price proof: the three biggest real savings, straight from PRODUCTS ──
+function renderPriceProof() {
+  const list = document.getElementById('priceProof');
+  if (!list) return;
+  list.innerHTML = PRODUCTS.filter((p) => p.listPrice && p.ourPrice)
+    .sort((a, b) => a.ourPrice / a.listPrice - b.ourPrice / b.listPrice)
+    .slice(0, 3)
+    .map((p) => `
+      <li class="price-row">
+        <img src="images/${p.no}/1.jpg" alt="" loading="lazy" width="64" height="64">
+        <span>
+          <span class="title-3 price-row-name">${p.name}</span>
+          <span class="meta price-row-was">On ${p.platform} <s>${inr(p.listPrice)}</s></span>
+        </span>
+        <span class="price-row-now">
+          <span class="title-1">${inr(p.ourPrice)}</span>
+          <span class="meta">${Math.round((1 - p.ourPrice / p.listPrice) * 100)}% less</span>
+        </span>
+      </li>`)
+    .join('');
 }
 // ── Scroll Reveal Animations ──
 function initScrollReveal() {
@@ -928,7 +933,7 @@ function initScrollReveal() {
     },
     { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
   );
-  document.querySelectorAll('.why-card, .product-card').forEach((el) => {
+  document.querySelectorAll('[data-reveal], .product-card').forEach((el) => {
     observer.observe(el);
   });
 }
@@ -1041,7 +1046,7 @@ function renderCartItems() {
   if (!list) return;
   const entries = Object.entries(cart);
   if (entries.length === 0) {
-    list.innerHTML = `<div class="cart-empty">Your cart is empty. Browse the catalog and tap "Add to Cart" on the products you like.</div>`;
+    list.innerHTML = `<div class="cart-empty">Your cart is empty. Tap Add to cart on any piece in the catalog and it shows up here.</div>`;
     return;
   }
   list.innerHTML = entries
@@ -1049,13 +1054,13 @@ function renderCartItems() {
       const product = PRODUCTS.find((p) => p.no === Number(no));
       if (!product) return '';
       const priceLabel = product.ourPrice
-        ? `₹${product.ourPrice} × ${qty} = ₹${product.ourPrice * qty}`
+        ? `${inr(product.ourPrice)} × ${qty} = ${inr(product.ourPrice * qty)}`
         : product.ourPriceNote;
       return `
       <div class="cart-item" data-product-no="${product.no}">
         <div class="cart-item-info">
           <span class="cart-item-number">#${product.no}</span>
-          <span class="cart-item-title">${product.title}</span>
+          <span class="cart-item-title">${product.name}</span>
           <span class="cart-item-price">${priceLabel}</span>
         </div>
         <div class="cart-item-controls">
@@ -1080,7 +1085,7 @@ function refreshCartUI() {
   renderCartItems();
   const { total, hasNotePriced } = computeCartTotal();
   const totalEl = document.getElementById('cartTotalAmount');
-  if (totalEl) totalEl.textContent = `₹${total}${hasNotePriced ? ' +' : ''}`;
+  if (totalEl) totalEl.textContent = `${inr(total)}${hasNotePriced ? ' +' : ''}`;
   syncCartControls();
 }
 // Every product card (and the modal, if open) has its own .cart-control —
@@ -1099,7 +1104,7 @@ function syncCartControls() {
 }
 function buildWhatsappOrderMessage(name, phone, address) {
   const lines = [];
-  lines.push("Hi! I'd like to place an order from The Turning Wheel catalog.");
+  lines.push("Hi, I'd like to order from The Turning Wheel.");
   lines.push('');
   lines.push('Order:');
   const { total, hasNotePriced } = computeCartTotal();
@@ -1107,13 +1112,13 @@ function buildWhatsappOrderMessage(name, phone, address) {
     const product = PRODUCTS.find((p) => p.no === Number(no));
     if (!product) return;
     if (product.ourPrice) {
-      lines.push(`#${product.no} - ${product.title} x${qty} = ₹${product.ourPrice * qty}`);
+      lines.push(`#${product.no} ${product.name} x${qty} = ${inr(product.ourPrice * qty)}`);
     } else {
-      lines.push(`#${product.no} - ${product.title} x${qty} (${product.ourPriceNote})`);
+      lines.push(`#${product.no} ${product.name} x${qty} (${product.ourPriceNote})`);
     }
   });
   lines.push('');
-  lines.push(`Estimated Total: ₹${total}${hasNotePriced ? ' + item(s) with custom pricing above' : ''}`);
+  lines.push(`Estimated total: ${inr(total)}${hasNotePriced ? ' plus the items with their own pricing above' : ''}`);
   lines.push('');
   lines.push(`Name: ${name || '(please fill in)'}`);
   lines.push(`Phone: ${phone || '(please fill in)'}`);
@@ -1207,21 +1212,21 @@ function initCart() {
       e.stopPropagation();
       const productNo = parseInt(addBtn.dataset.productNo, 10);
       addToCart(productNo, 1);
-      showToast(`Added Product #${productNo} to cart`);
+      showToast(`Added #${productNo} to your cart`);
     }
   });
 
   // Checkout: validate customer details, persist them, open WhatsApp with the pre-filled order
   checkoutBtn.addEventListener('click', () => {
     if (cartCount() === 0) {
-      showToast('Your cart is empty — add a product first');
+      showToast('Your cart is empty. Add a piece first');
       return;
     }
     const name = nameInput.value.trim();
     const phone = phoneInput.value.trim();
     const address = addressInput.value.trim();
     if (!name || !phone) {
-      showToast('Please add your name and phone number');
+      showToast('Add your name and phone number so we can confirm');
       (name ? phoneInput : nameInput).focus();
       return;
     }
@@ -1245,8 +1250,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   initModal();
   initLightbox();
   initNav();
-  initParticles();
-  initCounters();
+  initStats();
+  renderPriceProof();
   initScrollReveal();
   initSmoothScroll();
   initCategoryNavLinks();

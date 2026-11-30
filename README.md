@@ -57,10 +57,10 @@ The site is a single static page. It lists the 2026 catalog of **17 products in 
 
 ## See it in action
 
-Scroll the hero: the gold mark flips over, becomes a wooden cart wheel, and rolls out to uncover the name:
+The opening, recorded from the live page at 30 frames a second: the mark turns in on black and settles into the hero; scrolling flips it into a wooden cart wheel, which rolls out to uncover the name; then the page continues to the catalog.
 
 <p align="center">
-  <img src="docs/readme/demo.gif" alt="Demo: the gold TW mark flips into a wooden cart wheel while scrolling, the wheel rolls out to the right, and THE TURNING WHEEL appears in 3D gold behind it" width="100%" />
+  <img src="docs/readme/demo.webp" alt="Demo: the gold TW mark fades up on black and turns, settles into the hero, flips into a wooden cart wheel while scrolling, rolls out to the right uncovering THE TURNING WHEEL in 3D gold, then the page scrolls to the catalog" width="100%" />
 </p>
 
 ## Catalog at a glance
@@ -398,7 +398,7 @@ the_turning_wheel/
 ├── package.json          # @vercel/analytics, added during the Vercel Analytics setup
 ├── package-lock.json
 ├── node_modules/         # committed copy of @vercel/analytics (the page loads Vercel's hosted script instead)
-├── docs/readme/          # banner, screenshots, charts and demo GIF used in this README
+├── docs/readme/          # banner, screenshots, charts and the demo film used in this README
 └── README.md
 ```
 

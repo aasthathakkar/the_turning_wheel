@@ -3,12 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Turning Wheel — Premium Imported Crockery & Kitchenware</title>
-  <meta name="description" content="Hand-picked premium imported crockery and kitchenware, priced below Amazon and Nestasia. Browse our 2026 catalog and order on WhatsApp.">
+  <title>The Turning Wheel · Imported crockery, priced below Amazon</title>
+  <meta name="description" content="Hand picked imported crockery and kitchenware, each piece listed beside its Amazon or Nestasia price. Browse the 2026 catalog and order on WhatsApp.">
+  <meta property="og:title" content="The Turning Wheel · Imported crockery priced below Amazon">
+  <meta property="og:description" content="Hand picked bowls, mugs, serveware and baby tableware, priced below the big marketplaces. Order on WhatsApp.">
+  <meta property="og:image" content="https://the-turning-wheel.vercel.app/docs/readme/banner.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0e1b2c">
+  <link rel="icon" type="image/png" href="l2.png">
+  <script>
+    // Decide before first paint whether the intro plays, so the page never flashes.
+    (function () {
+      var root = document.documentElement, seen = true;
+      try { seen = sessionStorage.getItem('tw-intro') === '1'; } catch (e) {}
+      if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('no-intro');
+      else {
+        root.classList.add('intro-playing');
+        setTimeout(function () { root.classList.remove('intro-playing'); root.classList.add('no-intro'); }, 8000);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Cormorant:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="landing.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
   <!-- Vercel Web Analytics -->
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -16,126 +43,87 @@
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+  <div class="intro" id="intro">
+    <canvas id="introCanvas" aria-hidden="true"></canvas>
+    <button class="intro-skip button-sm" id="introSkip" type="button">Skip intro</button>
+  </div>
+  <a class="skip-link button-sm" href="#main">Skip to content</a>
   <!-- ═══════════════ NAVIGATION ═══════════════ -->
-  <nav class="nav" id="nav">
+  <nav class="nav" id="nav" aria-label="Main">
     <div class="nav-inner">
       <a href="#hero" class="nav-logo">
-        <div class="nav-logo-icon">
-          <img src="l2.png" alt="The Turning Wheel logo">
-        </div>
-        <span class="nav-logo-text">The Turning Wheel</span>
+        <img src="l2.png" alt="" width="32" height="32">
+        <span class="title-4">The Turning Wheel</span>
       </a>
       <div class="nav-right">
         <ul class="nav-links" id="navLinks">
-          <li><a href="#catalog" data-section="catalog">Catalog</a></li>
-          <li><a href="#bowls" data-section="bowls">Bowls</a></li>
-          <li><a href="#mugs" data-section="mugs">Mugs</a></li>
-          <li><a href="#serveware" data-section="serveware">Serveware</a></li>
-          <li><a href="#statement" data-section="statement">Statement</a></li>
-          <li><a href="#baby" data-section="baby">Baby</a></li>
-          <li><a href="#order" class="nav-cta">Order Now</a></li>
+          <li style="--i:0"><a href="#catalog" data-section="catalog">Catalog</a></li>
+          <li style="--i:1"><a href="#bowls" data-section="bowls">Bowls</a></li>
+          <li style="--i:2"><a href="#mugs" data-section="mugs">Mugs</a></li>
+          <li style="--i:3"><a href="#serveware" data-section="serveware">Serveware</a></li>
+          <li style="--i:4"><a href="#statement" data-section="statement">Statement</a></li>
+          <li style="--i:5"><a href="#baby" data-section="baby">Baby</a></li>
+          <li style="--i:6"><a href="#faq">FAQ</a></li>
         </ul>
         <button class="nav-cart-btn" id="navCartBtn" type="button" aria-label="Open cart">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+          <i class="ph ph-shopping-bag" aria-hidden="true"></i>
           <span class="nav-cart-badge" id="cartBadge">0</span>
         </button>
-        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </nav>
-  <!-- ═══════════════ HERO SECTION ═══════════════ -->
-  <section class="hero" id="hero">
-    <div class="hero-bg-overlay"></div>
-    <div class="hero-particles" id="heroParticles"></div>
-    <div class="hero-content">
-      <div class="hero-badge">Premium Collection 2026</div>
-      <div class="hero-logo-circle">
-        <img src="l2.png" alt="The Turning Wheel logo">
-      </div>
-      <div class="hero-eyebrow">
-        <span class="eyebrow-line"></span>
-        <span class="eyebrow-text">The</span>
-        <span class="eyebrow-line"></span>
-      </div>
-      <h1 class="hero-title">
-        <span class="hero-title-line">Turning Wh<span class="accent-white">ee</span>l</span>
-      </h1>
-      <p class="hero-tagline">Crafting Change, One Piece at a Time</p>
-      <p class="hero-sub">Premium Imported Crockery & Kitchenware — Below Amazon Prices</p>
-      <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">Browse Catalog</a>
-        <a href="#order" class="btn btn-outline js-open-cart">Order on WhatsApp</a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <span class="hero-stat-number" data-count="17">0</span>
-          <span class="hero-stat-label">Premium Products</span>
+  <main id="main">
+  <!-- ═══════════════ HERO: the mark over the name, flipping into a cart wheel as you scroll ═══════════════ -->
+  <section class="hero" id="hero" data-dark>
+    <div class="hero-stage" data-frame="corners">
+      <p class="hero-name" aria-hidden="true"><span><span class="hn-the">The</span><br>Turning <br class="m-br">Wheel</span></p>
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <img class="hero-fallback" src="l2.png" alt="">
+      <div class="container hero-foot">
+        <div class="hero-copy">
+          <h1 class="heading-3 hero-title" data-words><span class="sr-only">The Turning Wheel: </span>Imported crockery, priced below Amazon</h1>
+          <p class="body-lead hero-sub">Bowls, mugs, serveware and baby tableware, each one listed next to its Amazon or Nestasia price so you can see what you save.</p>
         </div>
-        <div class="hero-stat">
-          <span class="hero-stat-number" data-count="40">0</span>
-          <span class="hero-stat-label">% Avg Savings</span>
-        </div>
-        <div class="hero-stat">
-          <span class="hero-stat-number" data-count="100">0</span>
-          <span class="hero-stat-label">% Authentic</span>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary button-md">Browse the catalog <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+          <p class="meta hero-meta"><span data-stat="count">17</span> pieces · <span data-stat="avg">34%</span> less on average</p>
         </div>
       </div>
-    </div>
-    <div class="hero-scroll-indicator">
-      <span>Scroll to explore</span>
-      <svg class="hero-scroll-arrow" viewBox="0 0 20 10" width="20" height="10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M1 1l9 8 9-8"></path>
-      </svg>
     </div>
   </section>
-  <!-- ═══════════════ WHY SECTION ═══════════════ -->
-  <section class="why-section" id="why">
-    <div class="container">
-      <h2 class="section-heading">
-        <span class="section-heading-pre">Discover</span>
-        Why The Turning Wheel
-      </h2>
-      <div class="why-grid">
-        <div class="why-card" data-delay="0">
-          <div class="why-card-icon">◆</div>
-          <h3>Hand-Picked Imports</h3>
-          <p>Every piece is carefully selected — premium crockery not easily found in local markets</p>
-        </div>
-        <div class="why-card" data-delay="100">
-          <div class="why-card-icon">◆</div>
-          <h3>Below Amazon Prices</h3>
-          <p>Every item priced below Amazon and Nestasia listings — see transparent savings on each product</p>
-        </div>
-        <div class="why-card" data-delay="200">
-          <div class="why-card-icon">◆</div>
-          <h3>Premium Quality</h3>
-          <p>Microwave-safe, dishwasher-safe materials that are built to last and designed to impress</p>
-        </div>
-        <div class="why-card" data-delay="300">
-          <div class="why-card-icon">◆</div>
-          <h3>Transparent Pricing</h3>
-          <p>Frosted glass price cards show your exact savings on every single product in our catalog</p>
-        </div>
+  <!-- ═══════════════ PRICE PROOF ═══════════════ -->
+  <section class="proof" id="why" aria-labelledby="whyTitle">
+    <div class="container proof-inner">
+      <div class="proof-copy" data-reveal>
+        <h2 class="heading-2 section-title" id="whyTitle">Check the price yourself</h2>
+        <p class="body-lead proof-lead">Every piece costs less here than the same listing on Amazon or Nestasia. We print both prices on the card, so you don't have to take our word for it.</p>
+        <ul class="facts">
+          <li><span class="title-3">Picked by hand</span><span class="body-6">Pieces you won't easily find in local shops.</span></li>
+          <li><span class="title-3">Made for everyday meals</span><span class="body-6">Microwave and dishwasher safe materials.</span></li>
+          <li><span class="title-3">Nothing to pay here</span><span class="body-6">You order on WhatsApp. We confirm stock, price and delivery first.</span></li>
+        </ul>
+      </div>
+      <div class="proof-list" data-reveal>
+        <ol class="price-rows" id="priceProof"></ol>
+        <p class="meta proof-note">Biggest savings in the current range. Across all <span data-stat="priced">16</span> priced pieces you pay <span data-stat="avg">34%</span> less on average.</p>
       </div>
     </div>
   </section>
   <!-- ═══════════════ CATALOG SECTION ═══════════════ -->
   <section class="catalog-section" id="catalog">
     <div class="container">
-      <h2 class="section-heading">
-        <span class="section-heading-pre">Explore</span>
-        Product Catalog
-      </h2>
+      <h2 class="heading-2 section-title" data-words>The 2026 catalog</h2>
       <!-- Category Filters -->
       <div class="category-filters" id="categoryFilters">
-        <button class="filter-btn active" type="button" data-filter="all">All Products</button>
-        <button class="filter-btn" type="button" data-filter="bowls">Bowls & Sets</button>
+        <button class="filter-btn active" type="button" data-filter="all">All</button>
+        <button class="filter-btn" type="button" data-filter="bowls">Bowls and sets</button>
         <button class="filter-btn" type="button" data-filter="mugs">Mugs</button>
         <button class="filter-btn" type="button" data-filter="serveware">Serveware</button>
-        <button class="filter-btn" type="button" data-filter="statement">Statement Pieces</button>
-        <button class="filter-btn" type="button" data-filter="baby">Baby Range</button>
+        <button class="filter-btn" type="button" data-filter="statement">Statement pieces</button>
+        <button class="filter-btn" type="button" data-filter="baby">Baby range</button>
       </div>
       <!-- Products Grid -->
       <div class="products-grid" id="productsGrid">
@@ -144,81 +132,99 @@
     </div>
   </section>
   <!-- ═══════════════ HOW TO ORDER ═══════════════ -->
-  <section class="order-section" id="order">
+  <section class="order" id="order" aria-labelledby="orderTitle" data-dark data-frame>
     <div class="container">
-      <h2 class="section-heading light">
-        <span class="section-heading-pre">Simple</span>
-        How to Order
-      </h2>
-      <div class="order-steps">
-        <div class="order-step">
-          <div class="order-step-number">1</div>
-          <h3>Browse</h3>
-          <p>Explore the catalog and note the product numbers you love</p>
-        </div>
-        <div class="order-step-connector"></div>
-        <div class="order-step">
-          <div class="order-step-number">2</div>
-          <h3>Message</h3>
-          <p>Send us the product numbers on WhatsApp</p>
-        </div>
-        <div class="order-step-connector"></div>
-        <div class="order-step">
-          <div class="order-step-number">3</div>
-          <h3>Confirm</h3>
-          <p>We confirm availability, price, and delivery details</p>
-        </div>
+      <h2 class="heading-2 section-title" id="orderTitle" data-words>How ordering works</h2>
+      <ol class="steps">
+        <li class="step" data-reveal>
+          <span class="step-num meta">01</span>
+          <h3 class="title-1">Add what you like to the cart</h3>
+          <p class="body-6">Pick pieces and quantities. The cart keeps a running total as you go.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num meta">02</span>
+          <h3 class="title-1">Send it on WhatsApp</h3>
+          <p class="body-6">One tap writes the message for you: every item, how many, and the total.</p>
+        </li>
+        <li class="step" data-reveal>
+          <span class="step-num meta">03</span>
+          <h3 class="title-1">We confirm the details</h3>
+          <p class="body-6">We reply in the same chat with stock, the final price and delivery.</p>
+        </li>
+      </ol>
+      <div class="order-cta">
+        <a href="#order" class="btn btn-primary button-md js-open-cart">Open your cart <i class="ph ph-shopping-bag" aria-hidden="true"></i></a>
+        <p class="body-6 order-note">Or message us directly</p>
       </div>
-      <div class="whatsapp-cards">
-        <a href="https://wa.me/916351789012" class="whatsapp-card" target="_blank" rel="noopener">
-          <div class="whatsapp-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          </div>
-          <div class="whatsapp-info">
-            <span class="whatsapp-number">+91 63517 89012</span>
-            <span class="whatsapp-label">Tap to chat</span>
-          </div>
+      <div class="wa-cards">
+        <a href="https://wa.me/916351789012" class="wa-card" target="_blank" rel="noopener">
+          <span class="wa-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+          <span><span class="title-3 wa-number">+91 63517 89012</span><span class="meta wa-label">WhatsApp</span></span>
         </a>
-        <a href="https://wa.me/919825253093" class="whatsapp-card" target="_blank" rel="noopener">
-          <div class="whatsapp-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          </div>
-          <div class="whatsapp-info">
-            <span class="whatsapp-number">+91 98252 53093</span>
-            <span class="whatsapp-label">Tap to chat</span>
-          </div>
+        <a href="https://wa.me/919825253093" class="wa-card" target="_blank" rel="noopener">
+          <span class="wa-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+          <span><span class="title-3 wa-number">+91 98252 53093</span><span class="meta wa-label">WhatsApp</span></span>
         </a>
-        <a href="https://wa.me/919173277889" class="whatsapp-card" target="_blank" rel="noopener">
-          <div class="whatsapp-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          </div>
-          <div class="whatsapp-info">
-            <span class="whatsapp-number">+91 91732 77889</span>
-            <span class="whatsapp-label">Tap to chat</span>
-          </div>
+        <a href="https://wa.me/919173277889" class="wa-card" target="_blank" rel="noopener">
+          <span class="wa-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+          <span><span class="title-3 wa-number">+91 91732 77889</span><span class="meta wa-label">WhatsApp</span></span>
         </a>
       </div>
     </div>
   </section>
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section class="faq" id="faq" aria-labelledby="faqTitle">
+    <div class="container faq-inner">
+      <h2 class="heading-2 section-title" id="faqTitle" data-words>Before you order</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary class="title-2">How do I place an order?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">Add pieces to your cart, fill in your name and phone number, and tap Place order on WhatsApp. The message is written for you. We reply in the same chat.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="title-2">Do I pay on the website?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">No, nothing is charged here. We confirm stock, price and delivery with you on WhatsApp first.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="title-2">How do I know the price is lower?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">Each card shows the Amazon or Nestasia price crossed out next to ours, with the difference worked out. The listing is public, so you can look it up.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="title-2">Are the pieces microwave and dishwasher safe?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">The range uses microwave and dishwasher safe materials. If you want to be sure about one piece, send us its number on WhatsApp and we'll tell you.</p>
+        </details>
+        <details class="faq-item">
+          <summary class="title-2">Is everything in stock?<i class="ph ph-plus" aria-hidden="true"></i></summary>
+          <p class="body-3">Imported stock sells out, so we check every item in your order before you pay.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <!-- ═══════════════ FINAL CTA ═══════════════ -->
+  <section class="final-cta" aria-labelledby="finalTitle" data-dark data-frame>
+    <div class="container final-inner" data-reveal>
+      <h2 class="heading-2" id="finalTitle" data-words><span data-stat="count">17</span> pieces, each under its marketplace price</h2>
+      <a href="#catalog" class="btn btn-primary button-md">Browse the catalog <i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+      <p class="body-6 final-note">Nothing is charged on this website. We confirm every order with you on WhatsApp.</p>
+    </div>
+  </section>
+  </main>
   <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <div class="footer-logo-circle">
-            <img src="l2.png" alt="The Turning Wheel logo">
-          </div>
-          <h3>The Turning Wheel</h3>
-          <p>Crafting Change, One Piece at a Time</p>
-        </div>
-        <div class="footer-info">
-          <p>Premium imported crockery, below Amazon prices.</p>
-          <p>Order on WhatsApp anytime.</p>
+  <footer class="footer" data-dark>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="l2.png" alt="" width="32" height="32">
+        <div>
+          <p class="title-3">The Turning Wheel</p>
+          <p class="body-6">Crafting change, one piece at a time</p>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 The Turning Wheel. All rights reserved.</p>
-      </div>
+      <ul class="footer-links body-6">
+        <li><a href="#catalog">Catalog</a></li>
+        <li><a href="#order">How ordering works</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+      <p class="meta footer-copy">© 2026 The Turning Wheel</p>
     </div>
   </footer>
   <!-- ═══════════════ PRODUCT MODAL ═══════════════ -->
@@ -234,26 +240,26 @@
   <div class="cart-overlay" id="cartOverlay">
     <div class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart">
       <div class="cart-drawer-header">
-        <h3>Your Cart</h3>
+        <h3>Your cart</h3>
         <button class="cart-drawer-close" id="cartClose" type="button" aria-label="Close cart">&times;</button>
       </div>
       <div class="cart-items" id="cartItemsList">
         <!-- injected by JS -->
       </div>
       <div class="cart-customer-form">
-        <p class="cart-form-label">Your details (needed so we can confirm your order)</p>
+        <p class="cart-form-label">Your details, so we can confirm the order</p>
         <input type="text" id="custName" placeholder="Full name" autocomplete="name">
         <input type="tel" id="custPhone" placeholder="Phone number" autocomplete="tel">
         <textarea id="custAddress" placeholder="Delivery address (optional)" rows="2"></textarea>
       </div>
       <div class="cart-drawer-footer">
         <div class="cart-total-row">
-          <span>Estimated Total</span>
+          <span>Estimated total</span>
           <span id="cartTotalAmount">₹0</span>
         </div>
         <button class="cart-checkout-btn" id="cartCheckoutBtn" type="button">
           <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Place Order on WhatsApp
+          Place order on WhatsApp
         </button>
       </div>
     </div>
@@ -269,8 +275,11 @@
       <img class="lightbox-img" id="lightboxImg" src="" alt="">
     </div>
     <div class="lightbox-counter" id="lightboxCounter"></div>
-    <div class="lightbox-hint" id="lightboxHint">Scroll or pinch to zoom · drag to pan</div>
+    <div class="lightbox-hint" id="lightboxHint">Scroll or pinch to zoom, drag to move</div>
   </div>
   <script src="app.js"></script>
+  <script src="effects.js"></script>
+  <script type="module" src="hero-scene.js"></script>
+  <script type="module" src="intro.js"></script>
 </body>
 </html>

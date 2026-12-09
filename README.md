@@ -1,6 +1,8 @@
 <div align="center">
 
-<a href="https://the-turning-wheel.vercel.app"><img src="docs/readme/banner.jpg" alt="The Turning Wheel in chamfered 3D gold lettering on deep navy" width="100%" /></a>
+<a href="docs/readme/launch/the-turning-wheel-launch.mp4"><img src="docs/readme/launch/preview.webp" alt="Launch film: the gold TW mark turns into a wooden cart wheel and uncovers THE TURNING WHEEL; Priced below Amazon; three product cards with the marketplace price struck through; a cart sent as one WhatsApp message" width="100%" /></a>
+
+<sub>▶ <a href="docs/readme/launch/the-turning-wheel-launch.mp4"><b>Watch the 25-second launch film with sound</b></a></sub>
 
 # The Turning Wheel
 
@@ -568,6 +570,8 @@ The Turning Wheel was designed and built by:
 ## License
 
 This repository has no open-source license. The code, product photos, logo and brand are © 2026 The Turning Wheel. All rights reserved.
+
+The launch film's music is "Happy Beats / Business Moves Vol. 12" by Sascha Ende ([ende.app](https://ende.app/en)), licensed under [CC BY 4.0](https://ende.app/en/standard-license).
 
 <div align="center">
 <br />
